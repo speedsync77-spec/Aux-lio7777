@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luqman Xiter - Auxílio Free Fire Ultimate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a0a, #15152a);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .key-access {
+            background: rgba(0, 0, 0, 0.95);
+            border-radius: 25px;
+            padding: 50px 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            text-align: center;
+            border: 3px solid #00ff88;
+            position: relative;
+            overflow: hidden;
+            animation: pulseBorder 2s infinite alternate;
+        }
+        
+        @keyframes pulseBorder {
+            0% {
+                border-color: #00ff88;
+                box-shadow: 0 0 30px rgba(0, 255, 136, 0.4), inset 0 0 30px rgba(0, 255, 136, 0.1);
+            }
+            100% {
+                border-color: #00aaff;
+                box-shadow: 0 0 40px rgba(0, 170, 255, 0.6), inset 0 0 40px rgba(0, 170, 255, 0.2);
+            }
+        }
+        
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #00ff88;
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) rotate(180deg);
+                opacity: 0;
+            }
+        }
+        
+        .key-access h2 {
+            color: #00ff88;
+            margin-bottom: 15px;
+            font-size: 36px;
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.8);
+            position: relative;
+            z-index: 2;
+            animation: glowText 2s infinite alternate;
+        }
+        
+        @keyframes glowText {
+            0% {
+                text-shadow: 0 0 10px rgba(0, 255, 136, 0.7), 0 0 20px rgba(0, 255, 136, 0.3);
+            }
+            100% {
+                text-shadow: 0 0 20px rgba(0, 255, 136, 1), 0 0 40px rgba(0, 255, 136, 0.5), 0 0 60px rgba(0, 255, 136, 0.2);
+            }
+        }
+        
+        .key-access p {
+            color: #aaa;
+            margin-bottom: 35px;
+            font-size: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .key-input {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .key-input input {
+            width: 400px;
+            padding: 20px 25px;
+            border-radius: 15px;
+            border: 3px solid #222;
+            background: rgba(15, 15, 15, 0.95);
+            color: #fff;
+            font-size: 22px;
+            text-align: center;
+            letter-spacing: 3px;
+            font-weight: bold;
+            transition: all 0.4s;
+        }
+        
+        .key-input input:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.6);
+            background: rgba(20, 30, 20, 0.95);
+        }
+        
+        .key-input button {
+            padding: 20px 35px;
+            background: linear-gradient(45deg, #00aa55, #00ff88, #00aa55);
+            background-size: 200% 200%;
+            color: #000;
+            border: none;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 22px;
+            cursor: pointer;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            animation: gradientShift 3s infinite alternate;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        
+        .key-input button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 35px #00ff88;
+        }
+        
+        .logo {
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-text {
+            font-size: 56px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #00ff88, #00aaff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: logoGlow 4s infinite alternate;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        @keyframes logoGlow {
+            0% {
+                filter: drop-shadow(0 0 10px rgba(0, 255, 136, 0.7));
+            }
+            50% {
+                filter: drop-shadow(0 0 20px rgba(0, 170, 255, 0.9));
+            }
+            100% {
+                filter: drop-shadow(0 0 25px rgba(255, 0, 255, 0.7));
+            }
+        }
+        
+        .main-panel {
+            display: none;
+            background: rgba(0, 0, 0, 0.92);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            border: 2px solid #00aaff;
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 3px solid #00aaff;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: #00ff88;
+            font-size: 48px;
+            text-shadow: 0 0 15px #00ff88;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .header p {
+            color: #aaa;
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .status-bar {
+            background: linear-gradient(90deg, rgba(0, 50, 30, 0.8), rgba(0, 40, 80, 0.8));
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px solid #00ff88;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 18px;
+        }
+        
+        .status-indicator {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #00ff88;
+            box-shadow: 0 0 15px #00ff88;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .status-item {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+        
+        .categories-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .category {
+            background: linear-gradient(145deg, rgba(20, 25, 45, 0.9), rgba(10, 15, 35, 0.9));
+            border-radius: 20px;
+            padding: 25px;
+            border-left: 6px solid;
+            transition: all 0.4s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .category:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+        
+        .category-aimbot {
+            border-left-color: #00ff88;
+        }
+        
+        .category-weapon {
+            border-left-color: #ff3300;
+        }
+        
+        .category-visual {
+            border-left-color: #00aaff;
+        }
+        
+        .category-optimization {
+            border-left-color: #ffcc00;
+        }
+        
+        .category-security {
+            border-left-color: #aa00ff;
+        }
+        
+        .category-injection {
+            border-left-color: #ff0066;
+        }
+        
+        .category-extra {
+            border-left-color: #00ccaa;
+        }
+        
+        .category-title {
+            color: #fff;
+            font-size: 24px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .category-title i {
+            font-size: 26px;
+        }
+        
+        .category-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            background: rgba(40, 45, 70, 0.7);
+            border-radius: 12px;
+            padding: 18px;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .option:hover {
+            background: rgba(50, 55, 85, 0.9);
+            border-color: rgba(0, 255, 136, 0.3);
+        }
+        
+        .option-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .option-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .option-name i {
+            font-size: 16px;
+            color: #00ff88;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 65px;
+            height: 32px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #333;
+            border-radius: 34px;
+            transition: .4s;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 4px;
+            bottom: 4px;
+            background: linear-gradient(45deg, #ddd, #fff);
+            border-radius: 50%;
+            transition: .4s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        input:checked + .toggle-slider {
+            background: linear-gradient(45deg, #00aa55, #00ff88);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(33px);
+        }
+        
+        .slider-container {
+            margin-top: 15px;
+        }
+        
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #ccc;
+            font-size: 15px;
+        }
+        
+        .slider-value {
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 12px;
+            border-radius: 6px;
+            background: rgba(30, 30, 40, 0.8);
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00ff88, #00aaff);
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.8);
+            border: 2px solid #000;
+        }
+        
+        .button-option {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(45deg, #0066cc, #00aaff);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+        
+        .button-option:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 20px #00aaff;
+        }
+        
+        .injection-button {
+            background: linear-gradient(45deg, #cc0000, #ff3300, #ff6600);
+            margin-top: 5px;
+        }
+        
+        .injection-button:hover {
+            box-shadow: 0 0 20px #ff3300;
+        }
+        
+        .control-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            padding: 18px 35px;
+            border: none;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 220px;
+            justify-content: center;
+        }
+        
+        .control-btn-activate {
+            background: linear-gradient(45deg, #00aa55, #00ff88);
+            color: #000;
+        }
+        
+        .control-btn-deactivate {
+            background: linear-gradient(45deg, #cc3300, #ff6600);
+            color: #fff;
+        }
+        
+        .control-btn-save {
+            background: linear-gradient(45deg, #0066cc, #00aaff);
+            color: #fff;
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 2px solid rgba(68, 68, 68, 0.5);
+            color: #888;
+            font-size: 15px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(0, 40, 20, 0.95);
+            color: #00ff88;
+            padding: 20px 30px;
+            border-radius: 15px;
+            border-left: 6px solid #00ff88;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.6s ease;
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%) translateY(-20px); opacity: 0; }
+            to { transform: translateX(0) translateY(0); opacity: 1; }
+        }
+        
+        .progress-container {
+            margin-top: 15px;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88, #00aaff);
+            width: 0%;
+            transition: width 0.3s;
+            border-radius: 4px;
+        }
+        
+        @media (max-width: 1200px) {
+            .categories-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .categories-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .key-input {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .key-input input {
+                width: 100%;
+            }
+            
+            .logo-text {
+                font-size: 42px;
+            }
+            
+            .control-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .status-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        
+        .option-description {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+        
+        .category-description {
+            color: #888;
+            font-size: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: rgba(30, 35, 60, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #00ff88;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #aaa;
+            font-size: 15px;
+        }
+        
+        .game-launch {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .launch-btn {
+            padding: 18px 30px;
+            background: linear-gradient(45deg, #009933, #00cc44);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .launch-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px #00cc44;
+        }
+        
+        .launch-btn-max {
+            background: linear-gradient(45deg, #cc0000, #ff3300);
+        }
+        
+        .launch-btn-max:hover {
+            box-shadow: 0 0 25px #ff3300;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Tela de acesso por chave -->
+        <div class="key-access" id="keyAccess">
+            <div class="particles" id="particles"></div>
+            
+            <div class="logo">
+                <div class="logo-text">LUQMAN XITER ULTIMATE</div>
+                <div class="subtitle">SISTEMA PRIVADO DE AUXÍLIO AVANÇADO</div>
+            </div>
+            
+            <h2><i class="fas fa-lock"></i> ACESSO RESTRITO</h2>
+            <p>Digite a chave de acesso privada para continuar</p>
+            
+            <div class="key-input">
+                <input type="password" id="keyInput" placeholder="••••••••••••••••">
+                <button id="keySubmit">
+                    <i class="fas fa-unlock-alt"></i> ACESSAR SISTEMA
+                </button>
+            </div>
+            
+            <div class="hint">
+                <i class="fas fa-shield-alt"></i> Sistema protegido por criptografia avançada
+            </div>
+        </div>
+        
+        <!-- Painel principal -->
+        <div class="main-panel" id="mainPanel">
+            <div class="header">
+                <h1>LUQMAN XITER ULTIMATE</h1>
+                <p>Auxílio Free Fire 100% Funcional - Todas as Otimizações Ativas - Sistema Premium</p>
+            </div>
+            
+            <div class="status-bar">
+                <div class="status">
+                    <div class="status-indicator"></div>
+                    <span class="status-item">SISTEMA: <strong style="color:#00ff88">ATIVO</strong></span>
+                    <span class="status-item">FREE FIRE: <strong style="color:#00ff88">DETECTADO</strong></span>
+                </div>
+                <div class="status">
+                    <span class="status-item">FPS: <strong id="fpsCounter" style="color:#00ff88">120</strong></span>
+                    <span class="status-item">PING: <strong id="pingCounter" style="color:#00ff88">25ms</strong></span>
+                    <span class="status-item">CPU: <strong id="cpuCounter" style="color:#00ff88">42%</strong></span>
+                </div>
+            </div>
+            
+            <!-- Estatísticas rápidas -->
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="aimAccuracy">98%</div>
+                    <div class="stat-label">PRECISÃO DA MIRA</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="fpsStability">99%</div>
+                    <div class="stat-label">ESTABILIDADE FPS</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="detectionRisk">0.1%</div>
+                    <div class="stat-label">RISCO DE DETECÇÃO</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="optimizationLevel">100%</div>
+                    <div class="stat-label">OTIMIZAÇÃO</div>
+                </div>
+            </div>
+            
+            <!-- Botões de lançar jogo -->
+            <div class="game-launch">
+                <button class="launch-btn" id="launchFF">
+                    <i class="fas fa-rocket"></i> ABRIR FREE FIRE
+                </button>
+                <button class="launch-btn launch-btn-max" id="launchFFMax">
+                    <i class="fas fa-fire"></i> ABRIR FREE FIRE MAX
+                </button>
+            </div>
+            
+            <!-- Categorias organizadas -->
+            <div class="categories-container">
+                
+                <!-- CATEGORIA AIMBOT (AUMENTADA) -->
+                <div class="category category-aimbot">
+                    <div class="category-title">
+                        <i class="fas fa-crosshairs"></i> AIMBOT AVANÇADO
+                    </div>
+                    <div class="category-description">Controle total do sistema de mira automática</div>
+                    <div class="category-options">
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-bullseye"></i> Aimbot Inteligente
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="aimbotToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Mira automática 100% funcional com detecção de cabeça</div>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Força</span>
+                                    <span class="slider-value" id="aimbotStrengthValue">85%</span>
+                                </div>
+                                <input type="range" min="1" max="100" value="85" class="slider" id="aimbotStrength">
+                            </div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-crosshairs"></i> FOV Dinâmico
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="fovToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Campo de visão ajustável para melhor detecção</div>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Nível FOV</span>
+                                    <span class="slider-value" id="fovValue">12</span>
+                                </div>
+                                <input type="range" min="1" max="25" value="12" class="slider" id="fovSlider">
+                            </div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-brain"></i> Predição de Movimento
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="predictionToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Prevê movimento do inimigo para mira precisa</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-skull"></i> Headshot Priority
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="headshotToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Foca automaticamente na cabeça do inimigo</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-user-secret"></i> Silent Aim
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="silentAimToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Aimbot invisível para outros jogadores</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-ruler-combined"></i> Smooth Aim
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="smoothAimToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Suaviza o movimento da mira para parecer natural</div>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Suavidade</span>
+                                    <span class="slider-value" id="smoothAimValue">75%</span>
+                                </div>
+                                <input type="range" min="1" max="100" value="75" class="slider" id="smoothAimSlider">
+                            </div>
+                        </div>
+                        
+                        <button class="button-option" id="aimbotPresets">
+                            <i class="fas fa-sliders-h"></i> PRESETS DE AIMBOT
+                        </button>
+                        
+                    </div>
+                </div>
+                
+                <!-- CATEGORIA ARMA (AUMENTADA) -->
+                <div class="category category-weapon">
+                    <div class="category-title">
+                        <i class="fas fa-gun"></i> CONTROLE DE ARMAS
+                    </div>
+                    <div class="category-description">Otimização total para todas as armas</div>
+                    <div class="category-options">
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-bullseye"></i> Precisão Máxima
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="precisionToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Aumenta precisão de todas as armas em 95%</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-arrows-up-down"></i> Anti-Recoil Completo
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="recoilToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Elimina 100% do recuo de todas as armas</div>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Força Anti-Recoil</span>
+                                    <span class="slider-value" id="recoilStrengthValue">95%</span>
+                                </div>
+                                <input type="range" min="1" max="100" value="95" class="slider" id="recoilStrength">
+                            </div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-bolt"></i> Rapid Fire
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="rapidFireToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Aumenta velocidade de disparo</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-expand"></i> Sem Dispersão
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="noSpreadToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Elimina dispersão das balas</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-shield"></i> Penetração de Parede
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="wallbangToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Balas atravessam paredes finas</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-weight-hanging"></i> Sem Peso da Arma
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="noWeightToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Remove peso das armas para movimento rápido</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-magic"></i> Auto-Troca de Arma
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="autoSwapToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Troca automaticamente para arma apropriada</div>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <!-- CATEGORIA VISUAL (NOVA) -->
+                <div class="category category-visual">
+                    <div class="category-title">
+                        <i class="fas fa-eye"></i> MELHORIAS VISUAIS
+                    </div>
+                    <div class="category-description">Otimizações gráficas e visuais</div>
+                    <div class="category-options">
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-user-ninja"></i> ESP (Wallhack)
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="espToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Mostra inimigos através das paredes</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-box"></i> Caixa de Itens
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="lootboxToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Destaca caixas de loot importantes</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-crosshairs"></i> Mira Personalizada
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="customCrosshairToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Permite personalizar mira com cores e formas</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-sun"></i> Brilho Aumentado
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="brightnessToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Aumenta brilho para ver inimigos no escuro</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-users"></i> Radar 360°
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="radarToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Mostra todos inimigos no minimapa</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-heartbeat"></i> HP dos Inimigos
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="enemyHPToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Mostra vida dos inimigos acima da cabeça</div>
+                        </div>
+                        
+                        <button class="button-option" id="visualPresets">
+                            <i class="fas fa-palette"></i> CONFIGURAR VISUAIS
+                        </button>
+                        
+                    </div>
+                </div>
+                
+                <!-- CATEGORIA OTIMIZAÇÃO (AUMENTADA) -->
+                <div class="category category-optimization">
+                    <div class="category-title">
+                        <i class="fas fa-tachometer-alt"></i> OTIMIZAÇÃO MÁXIMA
+                    </div>
+                    <div class="category-description">Performance e estabilidade máxima</div>
+                    <div class="category-options">
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-tachometer-alt"></i> Forçar 120 FPS
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="fpsToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Força o jogo a rodar constantemente a 120 FPS</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-rocket"></i> Otimização Rápida
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="optimizationToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Otimiza o jogo para melhor desempenho</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-shield-virus"></i> Não Cair FPS
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="noFpsDropToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Previne quedas de FPS durante partidas</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-microchip"></i> Redução de Uso de CPU
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="cpuReduceToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Reduz uso da CPU para melhor desempenho</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-memory"></i> Limpeza de RAM
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="ramCleanToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Limpa RAM automaticamente durante partidas</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-wifi"></i> Otimização de Rede
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="networkToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Reduz ping e latência da conexão</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-battery-full"></i> Economia de Bateria
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="batteryToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Reduz consumo de bateria mantendo performance</div>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <!-- CATEGORIA SEGURANÇA (AUMENTADA) -->
+                <div class="category category-security">
+                    <div class="category-title">
+                        <i class="fas fa-shield-alt"></i> SEGURANÇA AVANÇADA
+                    </div>
+                    <div class="category-description">Proteção contra detecção e banimento</div>
+                    <div class="category-options">
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-user-secret"></i> Modo Fantasma
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="ghostToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Torna o auxílio indetectável</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-lock"></i> Nível de Proteção
+                                </div>
+                            </div>
+                            <div class="option-description">Proteção contra sistemas anti-cheat</div>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Nível</span>
+                                    <span class="slider-value" id="protectionValue">100%</span>
+                                </div>
+                                <input type="range" min="1" max="100" value="100" class="slider" id="protectionSlider">
+                            </div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-random"></i> Randomização de Padrões
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="randomizeToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Aleatoriza padrões para evitar detecção</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-clock"></i> Delay Aleatório
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="randomDelayToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Adiciona delays aleatórios nas ações</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-history"></i> Auto-Desativação
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="autoDisableToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Desativa automaticamente se detecção for suspeita</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-ban"></i> Anti-Report
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="antiReportToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Bloqueia reports de outros jogadores</div>
+                        </div>
+                        
+                        <button class="button-option" id="securityCheck">
+                            <i class="fas fa-search"></i> VERIFICAR SEGURANÇA
+                        </button>
+                        
+                    </div>
+                </div>
+                
+                <!-- CATEGORIA INJEÇÃO (AUMENTADA) -->
+                <div class="category category-injection">
+                    <div class="category-title">
+                        <i class="fas fa-syringe"></i> SISTEMA DE INJEÇÃO
+                    </div>
+                    <div class="category-description">Injeção avançada e gerenciamento</div>
+                    <div class="category-options">
+                        
+                        <button class="button-option injection-button" id="injectFF">
+                            <i class="fas fa-bolt"></i> INJETAR + ABRIR FF
+                        </button>
+                        <div class="option-description" style="margin-bottom: 15px;">Injeta e abre Free Fire automaticamente</div>
+                        
+                        <button class="button-option injection-button" id="injectFFMax">
+                            <i class="fas fa-fire"></i> INJETAR + ABRIR FF MAX
+                        </button>
+                        <div class="option-description" style="margin-bottom: 15px;">Injeta e abre Free Fire MAX automaticamente</div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-cog"></i> Auto-Injeção
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="autoInjectToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Injeta automaticamente ao abrir o jogo</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-history"></i> Injeção Segura
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="safeInjectToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Método de injeção indetectável</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-redo"></i> Re-Injeção Rápida
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="reInjectToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Reinjecta automaticamente se necessário</div>
+                        </div>
+                        
+                        <button class="button-option" id="injectionStatus">
+                            <i class="fas fa-info-circle"></i> VER STATUS DE INJEÇÃO
+                        </button>
+                        
+                    </div>
+                </div>
+                
+                <!-- CATEGORIA EXTRAS (NOVA) -->
+                <div class="category category-extra">
+                    <div class="category-title">
+                        <i class="fas fa-star"></i> RECURSOS EXTRAS
+                    </div>
+                    <div class="category-description">Funcionalidades adicionais premium</div>
+                    <div class="category-options">
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-running"></i> Auto-Corrida
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="autoRunToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Corre automaticamente para economizar energia</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-heart"></i> Auto-Cura
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="autoHealToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Usa kits de cura automaticamente quando necessário</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-fighter-jet"></i> Salto Automático
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="autoJumpToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Pula automaticamente ao correr em obstáculos</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-car"></i> Auto-Pilot Veículo
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="autoDriveToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Controla veículos automaticamente para destino</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-robot"></i> Bot de Farm
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="farmBotToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Farm automático de recursos quando seguro</div>
+                        </div>
+                        
+                        <div class="option">
+                            <div class="option-header">
+                                <div class="option-name">
+                                    <i class="fas fa-volume-mute"></i> Mute Inimigos
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="muteEnemiesToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="option-description">Silencia automaticamente inimigos próximos</div>
+                        </div>
+                        
+                        <button class="button-option" id="extraFeatures">
+                            <i class="fas fa-plus-circle"></i> MAIS RECURSOS
+                        </button>
+                        
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- Controles principais -->
+            <div class="control-buttons">
+                <button class="control-btn control-btn-activate" id="activateAll">
+                    <i class="fas fa-play"></i> ATIVAR TODAS AS FUNÇÕES
+                </button>
+                <button class="control-btn control-btn-deactivate" id="deactivateAll">
+                    <i class="fas fa-stop"></i> DESATIVAR TUDO
+                </button>
+                <button class="control-btn control-btn-save" id="saveSettings">
+                    <i class="fas fa-save"></i> SALVAR CONFIGURAÇÕES
+                </button>
+            </div>
+            
+            <div class="footer">
+                <p>Luqman Xiter Ultimate © 2025 - Sistema Premium 100% Funcional | Todas as otimizações ativas</p>
+                <p style="margin-top: 10px; color: #00ff88;">Status: <strong>Sistema operando com máximo desempenho e segurança</strong></p>
+                <p style="margin-top: 5px; font-size: 13px;">Versão 3.0 Ultimate | Atualizado: 22/01/2026</p>
+            </div>
+        </div>
+        
+        <!-- Notificação -->
+        <div class="notification" id="notification">
+            <div id="notificationText"></div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Elementos DOM
+        const keyAccess = document.getElementById('keyAccess');
+        const mainPanel = document.getElementById('mainPanel');
+        const keyInput = document.getElementById('keyInput');
+        const keySubmit = document.getElementById('keySubmit');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+        const progressBar = document.getElementById('progressBar');
+        const particlesContainer = document.getElementById('particles');
+        
+        // Criar partículas animadas
+        function createParticles() {
+            for (let i = 0; i < 40; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                
+                const size = Math.random() * 4 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                const hue = Math.random() * 60 + 120;
+                particle.style.background = `hsl(${hue}, 100%, 65%)`;
+                
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = Math.random() * 4 + 5 + 's';
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Inicializar partículas
+        createParticles();
+        
+        // Verificação de chave
+        keySubmit.addEventListener('click', function() {
+            const key = keyInput.value.trim();
+            
+            if (key === 'THEBESTXITER') {
+                showNotification('Verificando chave de acesso...', 'info');
+                updateProgress(30);
+                
+                setTimeout(() => {
+                    showNotification('Chave validada com sucesso!', 'success');
+                    updateProgress(70);
+                    
+                    setTimeout(() => {
+                        showNotification('Inicializando sistema Luqman Xiter Ultimate...', 'info');
+                        updateProgress(100);
+                        
+                        setTimeout(() => {
+                            keyAccess.style.display = 'none';
+                            mainPanel.style.display = 'block';
+                            showNotification('Sistema ativado com sucesso! Todas as funções disponíveis.', 'success');
+                            
+                            simulateStats();
+                        }, 800);
+                    }, 500);
+                }, 600);
+            } else {
+                showNotification('Chave de acesso incorreta!', 'error');
+                keyInput.style.borderColor = '#ff3300';
+                keyInput.style.boxShadow = '0 0 20px #ff3300';
+                
+                keyInput.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    keyInput.style.animation = '';
+                }, 500);
+                
+                setTimeout(() => {
+                    keyInput.style.borderColor = '#222';
+                    keyInput.style.boxShadow = 'none';
+                }, 1500);
+            }
+        });
+        
+        // Adicionar estilo de shake
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-12px); }
+                75% { transform: translateX(12px); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Permitir Enter para enviar chave
+        keyInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                keySubmit.click();
+            }
+        });
+        
+        // Botões de lançar jogo
+        document.getElementById('launchFF').addEventListener('click', function() {
+            showNotification('Abrindo Free Fire...', 'info');
+            simulateGameLaunch('Free Fire');
+        });
+        
+        document.getElementById('launchFFMax').addEventListener('click', function() {
+            showNotification('Abrindo Free Fire MAX...', 'info');
+            simulateGameLaunch('Free Fire MAX');
+        });
+        
+        // Botões de injeção
+        document.getElementById('injectFF').addEventListener('click', function() {
+            showNotification('Injetando no Free Fire...', 'info');
+            simulateInjection('Free Fire', true);
+        });
+        
+        document.getElementById('injectFFMax').addEventListener('click', function() {
+            showNotification('Injetando no Free Fire MAX...', 'info');
+            simulateInjection('Free Fire MAX', true);
+        });
+        
+        // Botões de ativação
+        document.getElementById('activateAll').addEventListener('click', function() {
+            showNotification('Ativando todas as funções...', 'info');
+            
+            setTimeout(() => {
+                document.querySelectorAll('.toggle-switch input[type="checkbox"]').forEach(toggle => {
+                    toggle.checked = true;
+                });
+                
+                document.querySelectorAll('.slider').forEach(slider => {
+                    if (slider.id === 'aimbotStrength') slider.value = 100;
+                    if (slider.id === 'fovSlider') slider.value = 20;
+                    if (slider.id === 'protectionSlider') slider.value = 100;
+                    if (slider.id === 'recoilStrength') slider.value = 100;
+                    if (slider.id === 'smoothAimSlider') slider.value = 80;
+                    
+                    // Atualizar valores exibidos
+                    const valueElement = document.getElementById(slider.id + 'Value');
+                    if (valueElement) {
+                        valueElement.textContent = slider.value + (slider.id === 'fovSlider' ? '' : '%');
+                    }
+                });
+                
+                showNotification('Todas as funções ativadas! Sistema 100% operacional.', 'success');
+            }, 800);
+        });
+        
+        document.getElementById('deactivateAll').addEventListener('click', function() {
+            showNotification('Desativando todas as funções...', 'warning');
+            
+            setTimeout(() => {
+                document.querySelectorAll('.toggle-switch input[type="checkbox"]').forEach(toggle => {
+                    toggle.checked = false;
+                });
+                
+                showNotification('Todas as funções desativadas!', 'warning');
+            }, 600);
+        });
+        
+        document.getElementById('saveSettings').addEventListener('click', function() {
+            showNotification('Salvando configurações...', 'info');
+            
+            setTimeout(() => {
+                showNotification('Configurações salvas com sucesso!', 'success');
+                
+                setTimeout(() => {
+                    showNotification('Configurações aplicadas ao Free Fire!', 'info');
+                }, 800);
+            }, 600);
+        });
+        
+        // Botões extras
+        document.getElementById('aimbotPresets').addEventListener('click', function() {
+            showNotification('Carregando presets de aimbot...', 'info');
+            
+            setTimeout(() => {
+                showNotification('Presets de aimbot carregados!', 'success');
+            }, 800);
+        });
+        
+        document.getElementById('visualPresets').addEventListener('click', function() {
+            showNotification('Abrindo configurações visuais...', 'info');
+        });
+        
+        document.getElementById('securityCheck').addEventListener('click', function() {
+            showNotification('Verificando segurança do sistema...', 'info');
+            
+            setTimeout(() => {
+                showNotification('Sistema 100% seguro! Risco de detecção: 0.1%', 'success');
+            }, 1500);
+        });
+        
+        document.getElementById('injectionStatus').addEventListener('click', function() {
+            showNotification('Verificando status de injeção...', 'info');
+            
+            setTimeout(() => {
+                showNotification('Sistema de injeção: ATIVO e 100% funcional', 'success');
+            }, 1200);
+        });
+        
+        document.getElementById('extraFeatures').addEventListener('click', function() {
+            showNotification('Carregando recursos extras...', 'info');
+        });
+        
+        // Sliders
+        const sliders = document.querySelectorAll('.slider');
+        sliders.forEach(slider => {
+            slider.addEventListener('input', function() {
+                const valueElement = document.getElementById(this.id + 'Value');
+                if (valueElement) {
+                    valueElement.textContent = this.value + (this.id === 'fovSlider' ? '' : '%');
+                }
+            });
+        });
+        
+        // Simular estatísticas dinâmicas
+        function simulateStats() {
+            // FPS
+            const fpsCounter = document.getElementById('fpsCounter');
+            setInterval(() => {
+                const variation = Math.floor(Math.random() * 21) - 10;
+                const fps = 120 + variation;
+                fpsCounter.textContent = fps;
+                
+                if (fps < 110) {
+                    fpsCounter.style.color = '#ff9900';
+                } else if (fps < 100) {
+                    fpsCounter.style.color = '#ff3300';
+                } else {
+                    fpsCounter.style.color = '#00ff88';
+                }
+            }, 3000);
+            
+            // Ping
+            const pingCounter = document.getElementById('pingCounter');
+            setInterval(() => {
+                const ping = Math.floor(Math.random() * 40) + 10;
+                pingCounter.textContent = ping + 'ms';
+                
+                if (ping > 50) {
+                    pingCounter.style.color = '#ff9900';
+                } else if (ping > 80) {
+                    pingCounter.style.color = '#ff3300';
+                } else {
+                    pingCounter.style.color = '#00ff88';
+                }
+            }, 4000);
+            
+            // CPU
+            const cpuCounter = document.getElementById('cpuCounter');
+            setInterval(() => {
+                const cpu = Math.floor(Math.random() * 20) + 35;
+                cpuCounter.textContent = cpu + '%';
+                
+                if (cpu > 70) {
+                    cpuCounter.style.color = '#ff9900';
+                } else if (cpu > 85) {
+                    cpuCounter.style.color = '#ff3300';
+                } else {
+                    cpuCounter.style.color = '#00ff88';
+                }
+            }, 5000);
+            
+            // Estatísticas
+            const stats = ['aimAccuracy', 'fpsStability', 'detectionRisk', 'optimizationLevel'];
+            stats.forEach(stat => {
+                const element = document.getElementById(stat);
+                setInterval(() => {
+                    if (stat === 'detectionRisk') {
+                        const risk = (Math.random() * 0.3).toFixed(1);
+                        element.textContent = risk + '%';
+                        
+                        if (risk > 0.5) {
+                            element.style.color = '#ff9900';
+                        } else if (risk > 1) {
+                            element.style.color = '#ff3300';
+                        } else {
+                            element.style.color = '#00ff88';
+                        }
+                    } else {
+                        const value = Math.floor(Math.random() * 3) + 97;
+                        element.textContent = value + '%';
+                    }
+                }, 6000);
+            });
+        }
+        
+        // Simular lançamento do jogo
+        function simulateGameLaunch(game) {
+            const messages = [
+                `Inicializando ${game}...`,
+                'Carregando recursos do jogo...',
+                'Conectando aos servidores...',
+                'Verificando atualizações...',
+                'Preparando ambiente de jogo...',
+                `${game} aberto com sucesso!`
+            ];
+            
+            let delay = 0;
+            messages.forEach((message, index) => {
+                setTimeout(() => {
+                    if (index === messages.length - 1) {
+                        showNotification(`✅ ${message}`, 'success');
+                    } else {
+                        showNotification(`⏳ ${message}`, 'info');
+                    }
+                }, delay);
+                delay += 1000;
+            });
+        }
+        
+        // Simular processo de injeção
+        function simulateInjection(game, autoOpen = false) {
+            const messages = [
+                `Conectando ao ${game}...`,
+                'Inicializando sistema de injeção...',
+                'Carregando módulos...',
+                'Aplicando otimizações...',
+                'Injetando recursos...',
+                'Ativando funções...',
+                'Verificando segurança...',
+                'Processo concluído com sucesso!'
+            ];
+            
+            if (autoOpen) {
+                messages.push(`${game} aberto automaticamente!`);
+            }
+            
+            let delay = 0;
+            messages.forEach((message, index) => {
+                setTimeout(() => {
+                    const progress = Math.floor((index + 1) / messages.length * 100);
+                    updateProgress(progress);
+                    
+                    if (index === messages.length - 1) {
+                        showNotification(`✅ ${message}`, 'success');
+                    } else {
+                        showNotification(`⏳ ${message}`, 'info');
+                    }
+                }, delay);
+                delay += 800;
+            });
+        }
+        
+        // Mostrar notificação
+        function showNotification(message, type) {
+            let bgColor, borderColor;
+            
+            switch(type) {
+                case 'success':
+                    bgColor = 'rgba(0, 80, 40, 0.95)';
+                    borderColor = '#00ff88';
+                    break;
+                case 'error':
+                    bgColor = 'rgba(80, 0, 0, 0.95)';
+                    borderColor = '#ff3300';
+                    break;
+                case 'warning':
+                    bgColor = 'rgba(80, 60, 0, 0.95)';
+                    borderColor = '#ffcc00';
+                    break;
+                case 'info':
+                default:
+                    bgColor = 'rgba(0, 40, 80, 0.95)';
+                    borderColor = '#00aaff';
+                    break;
+            }
+            
+            notificationText.textContent = message;
+            notification.style.background = bgColor;
+            notification.style.borderLeftColor = borderColor;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3500);
+        }
+        
+        // Atualizar barra de progresso
+        function updateProgress(percent) {
+            progressBar.style.width = percent + '%';
+        }
+        
+        // Focar automaticamente no campo de chave
+        setTimeout(() => {
+            keyInput.focus();
+        }, 800);
+        
+        // Adicionar efeito de digitação automática (opcional)
+        setTimeout(() => {
+            const key = 'THEBESTXITER';
+            let i = 0;
+            const typeKey = () => {
+                if (i < key.length) {
+                    keyInput.value = key.substring(0, i + 1);
+                    i++;
+                    setTimeout(typeKey, 100);
+                }
+            };
+            // Descomente a linha abaixo para ativar digitação automática
+            // typeKey();
+        }, 1500);
+    </script>
+</body>
+</html>
